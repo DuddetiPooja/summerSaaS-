@@ -1,0 +1,37 @@
+{
+  "retail": {
+    "revenueGrowth": 12,
+    "retentionRate": 65,
+    "expenseRatio": 72,
+    "leadConversion": 22,
+    "profitMargin": 18
+  },
+  "restaurant": {
+    "revenueGrowth": 8,
+    "retentionRate": 55,
+    "expenseRatio": 78,
+    "leadConversion": 18,
+    "profitMargin": 12
+  },
+  "manufacturing": {
+    "revenueGrowth": 15,
+    "retentionRate": 70,
+    "expenseRatio": 68,
+    "leadConversion": 25,
+    "profitMargin": 20
+  },
+  "agency": {
+    "revenueGrowth": 18,
+    "retentionRate": 75,
+    "expenseRatio": 65,
+    "leadConversion": 30,
+    "profitMargin": 25
+  },
+  "default": {
+    "revenueGrowth": 10,
+    "retentionRate": 60,
+    "expenseRatio": 70,
+    "leadConversion": 20,
+    "profitMargin": 15
+  }
+}
