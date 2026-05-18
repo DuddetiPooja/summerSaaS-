@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import { signOut, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
+import { clientSignOut } from "@/lib/client-sign-out";
 import { Bell, Moon, Sun, Search, Bot, LogOut, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -64,7 +65,7 @@ export function TopNav() {
             <p className="font-medium">{session?.user?.name}</p>
             <p className="text-xs text-muted">{session?.user?.role}</p>
           </div>
-          <Button variant="ghost" size="icon" onClick={() => signOut({ callbackUrl: "/" })}>
+          <Button variant="ghost" size="icon" onClick={() => void clientSignOut()}>
             <LogOut className="h-4 w-4" />
           </Button>
         </div>
