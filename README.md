@@ -26,6 +26,7 @@ Copy `.env.example` to `.env.local` and fill in:
 ```env
 DATABASE_URL="postgresql://..."   # Neon connection string
 AUTH_SECRET="..."                 # openssl rand -base64 32
+# Local only (match your dev URL). On Render you can OMIT AUTH_URL / NEXTAUTH_URL — see README.
 AUTH_URL="http://localhost:3000"
 NEXTAUTH_SECRET="..."             # same as AUTH_SECRET
 NEXTAUTH_URL="http://localhost:3000"
@@ -80,20 +81,33 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ## Deploy on Render (Web Service)
 
-Auth and dashboard **will not work** until these are set in **Render → Environment**:
+### Minimum (like local — only the database)
 
-| Variable | Required | Example |
-|----------|----------|---------|
-| `AUTH_SECRET` | **Yes** | Output of `openssl rand -base64 32` |
-| `AUTH_URL` | **Yes** | `https://your-service-name.onrender.com` (your live URL, no trailing slash) |
-| `DATABASE_URL` | **Yes** | Neon PostgreSQL connection string |
-| `NEXTAUTH_SECRET` | Optional | Same value as `AUTH_SECRET` if you prefer the old name |
-| `NEXTAUTH_URL` | Optional | Same as `AUTH_URL` |
-| `GEMINI_API_KEY` | Optional | For live AI; app works without it |
+| Variable | Required |
+|----------|----------|
+| **`DATABASE_URL`** | **Yes** — your Neon PostgreSQL URL |
 
-**Why you saw `MissingSecret`:** Auth.js needs `AUTH_SECRET` (or `NEXTAUTH_SECRET`) to sign JWTs. If it is missing, middleware and `/api/auth/*` fail, so **Log in**, **Register**, and **Dashboard** break while the marketing `/` page can still load.
+The app will:
 
-**After adding variables:** trigger a **manual redeploy** so the new env is picked up.
+- Derive a stable session secret from `DATABASE_URL` if you do not set `AUTH_SECRET`
+- Use Render’s automatic **`RENDER_EXTERNAL_URL`** for login redirects (do **not** set `AUTH_URL` to `your-service.onrender.com`)
+
+### Optional on Render
+
+| Variable | When |
+|----------|------|
+| `AUTH_SECRET` | Custom session signing key (`openssl rand -base64 32`) |
+| `NEXTAUTH_SECRET` | Same as `AUTH_SECRET` if you want |
+| `GEMINI_API_KEY` | Live Gemini AI |
+
+### Do NOT set on Render (unless you know the exact value)
+
+| Variable | Why |
+|----------|-----|
+| `AUTH_URL` | If wrong (e.g. `your-service.onrender.com`), every page shows **Not Found** |
+| `NEXTAUTH_URL` | Same problem |
+
+**Remove** `AUTH_URL` / `NEXTAUTH_URL` from Render if they contain a placeholder. After deploy, open `/login` — the redirect should stay on **your** `*.onrender.com` URL.
 
 **Build command:** `npm install && npm run build`  
 **Start command:** `npm run start`
@@ -101,7 +115,7 @@ Auth and dashboard **will not work** until these are set in **Render → Environ
 ## Deploy on Vercel
 
 1. Import repository to Vercel
-2. Set environment variables (same as `.env.local`, including **AUTH_SECRET** and **AUTH_URL**)
+2. Set environment variables (at minimum **AUTH_SECRET**). You can omit **AUTH_URL** on a single-host deploy so the app uses the request host.
 3. Build command: `npm run build` (runs `prisma generate` via postinstall)
 4. Run `npx prisma db push` against production Neon DB once before first deploy
 

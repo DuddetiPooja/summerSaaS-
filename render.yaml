@@ -1,0 +1,12 @@
+# Render Blueprint — optional; you can also configure manually in the dashboard.
+services:
+  - type: web
+    name: bizpulse-ai
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: NODE_VERSION
+        value: "20"

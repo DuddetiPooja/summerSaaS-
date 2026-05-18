@@ -1,6 +1,9 @@
 import type { NextAuthConfig } from "next-auth";
 import type { Role } from "@/generated/prisma";
 import { getAuthSecret } from "@/lib/auth-secret";
+import { normalizeAuthEnv } from "@/lib/normalize-auth-env";
+
+normalizeAuthEnv();
 
 /**
  * Edge-safe auth config — no Prisma, bcrypt, or Node crypto.

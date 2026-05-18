@@ -1,15 +1,14 @@
+import { createHash } from "crypto";
+import { normalizeAuthEnv } from "@/lib/normalize-auth-env";
+
 /**
- * JWT / session signing secret for Auth.js (NextAuth v5).
- *
- * Production (Render, Vercel, etc.): set **AUTH_SECRET** or **NEXTAUTH_SECRET**
- * in the host's Environment Variables (32+ random bytes, e.g. `openssl rand -base64 32`).
- *
- * Also set **AUTH_URL** to your public site URL (e.g. `https://your-app.onrender.com`)
- * so redirects and cookies work.
- *
- * @see https://errors.authjs.dev#missingsecret
+ * JWT signing secret for Auth.js.
+ * Production: set AUTH_SECRET or NEXTAUTH_SECRET, or we derive a stable secret from DATABASE_URL
+ * (hackathon convenience — prefer explicit AUTH_SECRET for real production).
  */
 export function getAuthSecret(): string {
+  normalizeAuthEnv();
+
   const fromEnv =
     process.env.AUTH_SECRET?.trim() ||
     process.env.NEXTAUTH_SECRET?.trim() ||
@@ -17,16 +16,18 @@ export function getAuthSecret(): string {
 
   if (fromEnv) return fromEnv;
 
+  const dbUrl = process.env.DATABASE_URL?.trim();
+  if (dbUrl) {
+    return createHash("sha256")
+      .update(`bizpulse-auth:${dbUrl}`)
+      .digest("base64");
+  }
+
   if (process.env.NODE_ENV !== "production") {
-    return (
-      process.env.AUTH_DEV_FALLBACK_SECRET?.trim() ||
-      "local-dev-only-bizpulse-auth-secret-min-32-chars-not-for-prod"
-    );
+    return "local-dev-only-bizpulse-auth-secret-min-32-chars-not-for-prod";
   }
 
   throw new Error(
-    "AUTH_SECRET (or NEXTAUTH_SECRET) is required in production. " +
-      "In Render: Environment → add AUTH_SECRET, then redeploy. " +
-      "Set AUTH_URL to your public URL (https://…onrender.com)."
+    "Set DATABASE_URL on Render (required). Optionally set AUTH_SECRET for a custom session key."
   );
 }
