@@ -1,5 +1,6 @@
 import type { NextAuthConfig } from "next-auth";
 import type { Role } from "@/generated/prisma";
+import { getAuthSecret } from "@/lib/auth-secret";
 
 /**
  * Edge-safe auth config — no Prisma, bcrypt, or Node crypto.
@@ -14,7 +15,7 @@ export const authConfig = {
   },
   providers: [],
   trustHost: true,
-  secret: process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET,
+  secret: getAuthSecret(),
   callbacks: {
     async session({ session, token }) {
       if (session.user) {

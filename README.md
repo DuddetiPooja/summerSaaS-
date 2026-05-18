@@ -78,10 +78,30 @@ Open [http://localhost:3000](http://localhost:3000)
 | `npm run db:push` | Push schema to database        |
 | `npm run db:studio` | Open Prisma Studio           |
 
+## Deploy on Render (Web Service)
+
+Auth and dashboard **will not work** until these are set in **Render → Environment**:
+
+| Variable | Required | Example |
+|----------|----------|---------|
+| `AUTH_SECRET` | **Yes** | Output of `openssl rand -base64 32` |
+| `AUTH_URL` | **Yes** | `https://your-service-name.onrender.com` (your live URL, no trailing slash) |
+| `DATABASE_URL` | **Yes** | Neon PostgreSQL connection string |
+| `NEXTAUTH_SECRET` | Optional | Same value as `AUTH_SECRET` if you prefer the old name |
+| `NEXTAUTH_URL` | Optional | Same as `AUTH_URL` |
+| `GEMINI_API_KEY` | Optional | For live AI; app works without it |
+
+**Why you saw `MissingSecret`:** Auth.js needs `AUTH_SECRET` (or `NEXTAUTH_SECRET`) to sign JWTs. If it is missing, middleware and `/api/auth/*` fail, so **Log in**, **Register**, and **Dashboard** break while the marketing `/` page can still load.
+
+**After adding variables:** trigger a **manual redeploy** so the new env is picked up.
+
+**Build command:** `npm install && npm run build`  
+**Start command:** `npm run start`
+
 ## Deploy on Vercel
 
 1. Import repository to Vercel
-2. Set environment variables (same as `.env.local`)
+2. Set environment variables (same as `.env.local`, including **AUTH_SECRET** and **AUTH_URL**)
 3. Build command: `npm run build` (runs `prisma generate` via postinstall)
 4. Run `npx prisma db push` against production Neon DB once before first deploy
 
