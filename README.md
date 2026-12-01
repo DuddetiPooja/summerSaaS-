@@ -1,8 +1,21 @@
-# summerSaaS-
-
 # BizPulse AI
 
 AI-powered MSME Business Intelligence Platform — CRM, analytics, forecasting, and Gemini-driven insights in one premium SaaS dashboard.
+
+## 🔗 Live Demo
+
+**[View the live app →](https://summersaas-3cvr.onrender.com)**
+
+Log in with the demo credentials below to explore the dashboard.
+
+> Hosted on Render (free tier). The first load may take 30–60 seconds if the app has been idle.
+
+## Demo Credentials
+
+| Role  | Email                 | Password  |
+|-------|-----------------------|-----------|
+| Admin | admin@bizpulse.demo   | demo1234  |
+| Staff | staff@bizpulse.demo   | demo1234  |
 
 ## Tech Stack
 
@@ -10,6 +23,19 @@ AI-powered MSME Business Intelligence Platform — CRM, analytics, forecasting, 
 - **Backend:** Next.js Server Actions & API Routes, Prisma 7, Neon PostgreSQL
 - **Auth:** NextAuth.js v5 (Credentials + JWT)
 - **AI:** Google Gemini API
+
+## Features
+
+- **Dashboard** — KPI bento grid, revenue/expense/profit charts, business health score
+- **Sales / Expenses / Customers** — Full CRUD with search and pagination
+- **Leads** — Kanban pipeline with drag-and-drop (dnd-kit)
+- **AI Insights** — Gemini + deterministic pattern detection
+- **Decision Engine** — Actionable recommendations with confidence scores
+- **Forecasting** — Moving average + linear regression projections
+- **Smart Alerts** — Revenue drops, expense spikes, churn risks
+- **Benchmarking** — Compare vs MSME industry averages
+- **Simulations** — What-if business scenarios
+- **AI Copilot** — Chat assistant in the navbar
 
 ## Quick Start
 
@@ -26,7 +52,7 @@ Copy `.env.example` to `.env.local` and fill in:
 ```env
 DATABASE_URL="postgresql://..."   # Neon connection string
 AUTH_SECRET="..."                 # openssl rand -base64 32
-# Local only (match your dev URL). On Render you can OMIT AUTH_URL / NEXTAUTH_URL — see README.
+# Local only (match your dev URL). On Render you can OMIT AUTH_URL / NEXTAUTH_URL — see below.
 AUTH_URL="http://localhost:3000"
 NEXTAUTH_SECRET="..."             # same as AUTH_SECRET
 NEXTAUTH_URL="http://localhost:3000"
@@ -49,67 +75,47 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000)
 
-## Demo Credentials
-
-| Role  | Email                 | Password  |
-|-------|-----------------------|-----------|
-| Admin | admin@bizpulse.demo   | demo1234  |
-| Staff | staff@bizpulse.demo   | demo1234  |
-
-## Features
-
-- **Dashboard** — KPI bento grid, revenue/expense/profit charts, business health score
-- **Sales / Expenses / Customers** — Full CRUD with search and pagination
-- **Leads** — Kanban pipeline with drag-and-drop (dnd-kit)
-- **AI Insights** — Gemini + deterministic pattern detection
-- **Decision Engine** — Actionable recommendations with confidence scores
-- **Forecasting** — Moving average + linear regression projections
-- **Smart Alerts** — Revenue drops, expense spikes, churn risks
-- **Benchmarking** — Compare vs MSME industry averages
-- **Simulations** — What-if business scenarios
-- **AI Copilot** — Chat assistant in the navbar
-
 ## Scripts
 
-| Command           | Description                    |
-|-------------------|--------------------------------|
-| `npm run dev`     | Start dev server               |
-| `npm run build`   | Production build               |
-| `npm run db:seed` | Seed demo data                 |
-| `npm run db:push` | Push schema to database        |
-| `npm run db:studio` | Open Prisma Studio           |
+| Command             | Description                 |
+|---------------------|-----------------------------|
+| `npm run dev`       | Start dev server            |
+| `npm run build`     | Production build            |
+| `npm run db:seed`   | Seed demo data              |
+| `npm run db:push`   | Push schema to database     |
+| `npm run db:studio` | Open Prisma Studio          |
 
 ## Deploy on Render (Web Service)
 
 ### Minimum (like local — only the database)
 
-| Variable | Required |
-|----------|----------|
+| Variable           | Required                           |
+|--------------------|------------------------------------|
 | **`DATABASE_URL`** | **Yes** — your Neon PostgreSQL URL |
 
 The app will:
 
 - Derive a stable session secret from `DATABASE_URL` if you do not set `AUTH_SECRET`
-- Use Render’s automatic **`RENDER_EXTERNAL_URL`** for login redirects (do **not** set `AUTH_URL` to `your-service.onrender.com`)
+- Use Render's automatic **`RENDER_EXTERNAL_URL`** for login redirects (do **not** set `AUTH_URL` to `your-service.onrender.com`)
 
 ### Optional on Render
 
-| Variable | When |
-|----------|------|
-| `AUTH_SECRET` | Custom session signing key (`openssl rand -base64 32`) |
-| `NEXTAUTH_SECRET` | Same as `AUTH_SECRET` if you want |
-| `GEMINI_API_KEY` | Live Gemini AI |
+| Variable          | When                                                   |
+|-------------------|--------------------------------------------------------|
+| `AUTH_SECRET`     | Custom session signing key (`openssl rand -base64 32`) |
+| `NEXTAUTH_SECRET` | Same as `AUTH_SECRET` if you want                      |
+| `GEMINI_API_KEY`  | Live Gemini AI                                         |
 
 ### Do NOT set on Render (unless you know the exact value)
 
-| Variable | Why |
-|----------|-----|
-| `AUTH_URL` | If wrong (e.g. `your-service.onrender.com`), every page shows **Not Found** |
-| `NEXTAUTH_URL` | Same problem |
+| Variable       | Why                                                                                |
+|----------------|------------------------------------------------------------------------------------|
+| `AUTH_URL`     | If wrong (e.g. `your-service.onrender.com`), every page shows **Not Found**        |
+| `NEXTAUTH_URL` | Same problem                                                                       |
 
 **Remove** `AUTH_URL` / `NEXTAUTH_URL` from Render if they contain a placeholder. After deploy, open `/login` — the redirect should stay on **your** `*.onrender.com` URL.
 
-**Build command:** `npm install && npm run build`  
+**Build command:** `npm install && npm run build`
 **Start command:** `npm run start`
 
 ## Deploy on Vercel
